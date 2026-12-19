@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-title">Monthly Summary</div>
+
+<div class="card" style="margin-bottom: 18px;">
+    <form method="GET" class="form">
+        <input type="month" name="month" value="{{ month }}">
+        <button type="submit">View Summary</button>
+    </form>
+</div>
+
+<div class="stats">
+    <div class="card stat accent">
+        <div class="label">{{ month }} TOTAL</div>
+        <div class="value">Rs {{ "%.2f"|format(total) }}</div>
+    </div>
+    <div class="card stat">
+        <div class="label">TOTAL EXPENSES</div>
+        <div class="value">{{ count }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Category wise</h3>
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>CATEGORY</th>
+                <th>AMOUNT</th>
+                <th>SHARE</th>
+            </tr>
+            {% for cat, amount in by_category %}
+            {% set pct = (amount / total * 100) %}
+            <tr>
+                <td><span class="pill {{ cat|lower }}">{{ cat }}</span></td>
+                <td class="amount">Rs {{ "%.2f"|format(amount) }}</td>
+                <td>
+                    <progress value="{{ pct|round(0)|int }}" max="100"></progress>
+                    {{ pct|round(1) }}%
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3" class="muted">No expenses this month..</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}
